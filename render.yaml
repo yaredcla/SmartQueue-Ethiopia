@@ -2,6 +2,7 @@ services:
   - type: web
     name: smartqueue-api
     runtime: node
+    plan: free
     autoDeployTrigger: "off"
     buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @smartqueue/api build
     startCommand: node apps/api/dist/main.js
@@ -26,6 +27,7 @@ services:
   - type: web
     name: smartqueue-web
     runtime: node
+    plan: free
     autoDeployTrigger: "off"
     buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @smartqueue/web build
     startCommand: pnpm --filter @smartqueue/web exec next start --port $PORT
