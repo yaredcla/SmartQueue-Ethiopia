@@ -1,0 +1,23 @@
+{
+  "name": "@smartqueue/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint app test",
+    "format:check": "prettier --check app test",
+    "test": "pnpm --filter @smartqueue/api exec tsx --test ../web/test/public-branch.spec.tsx ../web/test/customer-registration.spec.tsx ../web/test/customer-ticket.spec.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.5.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9"
+  }
+}

@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: smartqueue-api
+    runtime: node
+    autoDeployTrigger: "off"
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @smartqueue/api build
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: QUEUE_TICKET_TOKEN_SECRET
+        sync: false
+      - key: EMAIL_API_URL
+        sync: false
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+  - type: web
+    name: smartqueue-web
+    runtime: node
+    autoDeployTrigger: "off"
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter @smartqueue/web build
+    startCommand: pnpm --filter @smartqueue/web exec next start --port $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
+      - key: API_INTERNAL_BASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPPORT_CONTACT_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPPORT_CONTACT_LABEL
+        sync: false

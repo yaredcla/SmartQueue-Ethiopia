@@ -1,0 +1,128 @@
+.ct-page {
+  min-height: 100vh;
+  padding: 1rem;
+  background: #f2f5f4;
+  color: #162b26;
+}
+
+.ct-card {
+  max-width: 42rem;
+  margin: 1rem auto;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid #c9d6d1;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.ct-brand,
+.ct-label {
+  font-weight: 700;
+  color: #31594b;
+}
+.ct-card h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+.ct-number {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.ct-metrics {
+  display: grid;
+  gap: 0.75rem;
+}
+.ct-metrics > div {
+  padding: 0.8rem;
+  background: #edf4f0;
+  border-radius: 0.5rem;
+}
+.ct-metrics dt {
+  font-size: 0.9rem;
+  color: #31594b;
+}
+.ct-metrics dd {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+.ct-connection {
+  color: #31594b;
+}
+.ct-button,
+.ct-secondary {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 2px solid #205641;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ct-button {
+  background: #205641;
+  color: white;
+}
+.ct-secondary {
+  background: white;
+  color: #205641;
+}
+.ct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.ct-confirm {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #a7bdb2;
+  border-radius: 0.5rem;
+}
+.ct-back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #205641;
+  text-decoration: underline;
+}
+.ct-inline {
+  background: none;
+  border: 0;
+  color: #205641;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+.ct-card :focus-visible {
+  outline: 3px solid #164d9e;
+  outline-offset: 3px;
+}
+.ct-card button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.ct-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.4rem 0.8rem 0.4rem 0;
+}
+.ct-rating input {
+  display: inline;
+  width: auto;
+  margin: 0;
+}
+.ct-confirm textarea {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+  margin: 0.4rem 0 1rem;
+  font: inherit;
+}
+@media (min-width: 600px) {
+  .ct-card {
+    margin: 3rem auto;
+    padding: 2rem;
+  }
+  .ct-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
